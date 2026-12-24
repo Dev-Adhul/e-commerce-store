@@ -1,0 +1,262 @@
+
+.admin-layout {
+  min-height: 100vh;
+  display: flex;
+  background: #f6f7f8;
+  color: #172b2b;
+}
+
+.admin-sidebar {
+  width: 250px;
+  min-width: 250px;
+  min-height: 100vh;
+  padding: 28px 18px 20px;
+  background: #102c2b;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 10px;
+  margin-bottom: 48px;
+  text-decoration: none;
+}
+
+.admin-brand-name {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -1.2px;
+  color: #fff;
+}
+
+.admin-brand-badge {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  color: #17302e;
+  background: #c9ed72;
+  padding: 5px 7px;
+  border-radius: 4px;
+}
+
+.admin-sidebar-label {
+  padding: 0 11px;
+  margin: 0 0 12px;
+  color: #8da4a1;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.admin-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.admin-navigation .admin-sidebar-label {
+  margin-top: 30px;
+}
+
+.admin-nav-link {
+  min-height: 45px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 7px;
+  color: #c2d0ce;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s;
+}
+
+.admin-nav-link:hover,
+.admin-nav-link.active {
+  background: #244442;
+  color: #fff;
+}
+
+.admin-nav-link.active {
+  box-shadow: inset 3px 0 #c9ed72;
+}
+
+.admin-nav-icon {
+  width: 20px;
+  text-align: center;
+  font-size: 18px;
+}
+
+.admin-nav-disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+
+.admin-nav-disabled small {
+  margin-left: auto;
+  font-size: 9px;
+  color: #b6c6c2;
+}
+
+.admin-sidebar-bottom {
+  margin-top: auto;
+  padding-top: 25px;
+  border-top: 1px solid #31504e;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-store-link,
+.admin-logout-button {
+  min-height: 42px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #c2d0ce;
+  text-decoration: none;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.admin-store-link:hover,
+.admin-logout-button:hover {
+  background: #244442;
+  color: #fff;
+}
+
+.admin-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.admin-header {
+  height: 76px;
+  padding: 0 35px;
+  background: #fff;
+  border-bottom: 1px solid #e9eded;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.admin-header-label {
+  color: #71817f;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.admin-header-user {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.admin-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #dcebdc;
+  color: #173c38;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.admin-user-details {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.admin-user-details strong {
+  color: #203735;
+  font-size: 12px;
+}
+
+.admin-user-details span {
+  color: #899694;
+  font-size: 10px;
+}
+
+.admin-content {
+  padding: 32px 35px;
+}
+
+@media (max-width: 760px) {
+  .admin-sidebar {
+    width: 68px;
+    min-width: 68px;
+    padding: 22px 9px;
+  }
+
+  .admin-brand {
+    justify-content: center;
+    padding: 0;
+    margin-bottom: 38px;
+  }
+
+  .admin-brand-name {
+    font-size: 0;
+  }
+
+  .admin-brand-name::first-letter {
+    font-size: 25px;
+  }
+
+  .admin-brand-badge,
+  .admin-sidebar-label,
+  .admin-nav-link:not(.admin-nav-disabled),
+  .admin-nav-disabled,
+  .admin-store-link,
+  .admin-logout-button {
+    font-size: 0;
+  }
+
+  .admin-navigation {
+    align-items: center;
+  }
+
+  .admin-nav-link {
+    width: 46px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .admin-nav-icon {
+    font-size: 19px;
+  }
+
+  .admin-sidebar-bottom {
+    align-items: center;
+  }
+
+  .admin-store-link,
+  .admin-logout-button {
+    width: 46px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .admin-header {
+    padding: 0 16px;
+  }
+
+  .admin-content {
+    padding: 24px 16px;
+  }
+
+  .admin-user-details {
+    display: none;
+  }
+}

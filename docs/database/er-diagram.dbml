@@ -1,0 +1,327 @@
+
+Project Electronics_Robotics_Ecommerce {
+  database_type: 'MongoDB logical data model'
+  Note: 'Master ERD for all three project modules. Some child entities represent embedded MongoDB subdocuments rather than separate collections.'
+}
+
+// ==========================================
+// 1. USERS, AUTHENTICATION AND ADDRESSES
+// ==========================================
+
+Table users {
+  id varchar(24) [pk]
+  name varchar(100) [not null]
+  email varchar(255) [not null, unique]
+  password_hash varchar(255) [not null]
+  profile_image text
+  role varchar(20) [not null, default: 'user']
+  status varchar(20) [not null, default: 'active']
+  is_verified boolean [default: false]
+
+  otp_hash varchar(255)
+  otp_expires_at timestamp
+  reset_token_hash varchar(255)
+  reset_token_expires_at timestamp
+
+  pending_email varchar(255)
+  email_change_otp_hash varchar(255)
+  email_change_otp_expires_at timestamp
+
+  created_at timestamp
+  updated_at timestamp
+
+  Note: 'One collection for both customer and admin accounts. OTP and reset fields are security-related temporary data.'
+}
+
+Table addresses {
+  id varchar(24) [pk]
+  user_id varchar(24) [not null]
+  full_name varchar(100)
+  phone varchar(20)
+  street text
+  city varchar(100)
+  state varchar(100)
+  postal_code varchar(20)
+  country varchar(100)
+  is_default boolean [default: false]
+
+  Note: 'Logical representation of addresses embedded inside a User document.'
+}
+
+// ==========================================
+// 2. PRODUCT CATALOGUE
+// ==========================================
+
+Table brands {
+  id varchar(24) [pk]
+  name varchar(150) [not null]
+  description text
+  logo_url text
+  is_active boolean [default: true]
+  created_at timestamp
+}
+
+Table categories {
+  id varchar(24) [pk]
+  name varchar(150) [not null]
+  description text
+  parent_category_id varchar(24)
+  is_deleted boolean [default: false]
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table products {
+  id varchar(24) [pk]
+  category_id varchar(24) [not null]
+  brand_id varchar(24)
+  name varchar(255) [not null]
+  slug varchar(255) [unique]
+  description text
+  price decimal(12,2) [not null]
+  discount_price decimal(12,2)
+  is_published boolean [default: false]
+  is_deleted boolean [default: false]
+  created_at timestamp
+  updated_at timestamp
+}
+
+Table product_images {
+  id varchar(24) [pk]
+  product_id varchar(24) [not null]
+  image_url text [not null]
+  display_order int
+  is_primary boolean [default: false]
+
+  Note: 'Multiple images per product. Actual image files are stored outside MongoDB.'
+}
+
+Table product_variants {
+  id varchar(24) [pk]
+  product_id varchar(24) [not null]
+  sku varchar(100) [not null, unique]
+  variant_name varchar(150)
+  attributes json
+  price decimal(12,2)
+  stock_quantity int [not null, default: 0]
+  max_order_quantity int
+  is_active boolean [default: true]
+
+  Note: 'Different purchasable versions of a product, such as storage capacity, colour or size. Project requires at least two variants.'
+}
+
+Table product_features {
+  id varchar(24) [pk]
+  product_id varchar(24) [not null]
+  feature_name varchar(150)
+  feature_value text
+
+  Note: 'Highlights and specifications displayed on product detail pages.'
+}
+
+// ==========================================
+// 3. CART AND WISHLIST
+// ==========================================
+
+Table carts {
+  id varchar(24) [pk]
+  user_id varchar(24) [not null, unique]
+  created_at timestamp
+  updated_at timestamp
+
+  Note: 'One active cart per customer.'
+}
+
+Table cart_items {
+  id varchar(24) [pk]
+  cart_id varchar(24) [not null]
+  product_id varchar(24) [not null]
+  variant_id varchar(24) [not null]
+  quantity int [not null]
+  added_at timestamp
+
+  Note: 'Cart line items. Prices and stock must be revalidated by the backend.'
+}
+
+Table wishlists {
+  id varchar(24) [pk]
+  user_id varchar(24) [not null, unique]
+  created_at timestamp
+}
+
+Table wishlist_items {
+  id varchar(24) [pk]
+  wishlist_id varchar(24) [not null]
+  product_id varchar(24) [not null]
+  added_at timestamp
+}
+
+// ==========================================
+// 4. ORDERS AND CHECKOUT
+// ==========================================
+
+Table orders {
+  id varchar(24) [pk]
+  order_number varchar(50) [not null, unique]
+  user_id varchar(24) [not null]
+
+  subtotal decimal(12,2) [not null]
+  shipping_charge decimal(12,2) [default: 0]
+  tax_amount decimal(12,2) [default: 0]
+  discount_amount decimal(12,2) [default: 0]
+  total_amount decimal(12,2) [not null]
+
+  payment_method varchar(30) [not null]
+  payment_status varchar(30) [not null]
+  order_status varchar(30) [not null]
+
+  shipping_address json [not null]
+  cancellation_reason text
+
+  created_at timestamp
+  updated_at timestamp
+
+  Note: 'Stores the final order totals and an immutable snapshot of the delivery address.'
+}
+
+Table order_items {
+  id varchar(24) [pk]
+  order_id varchar(24) [not null]
+  product_id varchar(24)
+  variant_id varchar(24)
+
+  product_name varchar(255) [not null]
+  variant_name varchar(150)
+  sku varchar(100)
+
+  unit_price decimal(12,2) [not null]
+  quantity int [not null]
+  item_total decimal(12,2) [not null]
+
+  Note: 'Stores product and price snapshots so historical orders remain accurate even if a product changes or is deleted.'
+}
+
+Table order_status_history {
+  id varchar(24) [pk]
+  order_id varchar(24) [not null]
+  changed_by varchar(24)
+  previous_status varchar(30)
+  new_status varchar(30) [not null]
+  note text
+  changed_at timestamp
+
+  Note: 'Tracks order status changes for customers and admins.'
+}
+
+// ==========================================
+// 5. PAYMENTS
+// ==========================================
+
+Table payments {
+  id varchar(24) [pk]
+  order_id varchar(24) [not null]
+  user_id varchar(24) [not null]
+
+  payment_provider varchar(30)
+  payment_method varchar(30)
+  provider_order_id varchar(255)
+  provider_payment_id varchar(255)
+  provider_signature text
+
+  amount decimal(12,2) [not null]
+  currency varchar(10) [default: 'INR']
+  status varchar(30) [not null]
+
+  failure_reason text
+  created_at timestamp
+  updated_at timestamp
+
+  Note: 'Each payment attempt is recorded separately, allowing failed payments to be retried without creating duplicate orders.'
+}
+
+// ==========================================
+// 6. RETURNS AND REFUNDS
+// ==========================================
+
+Table returns {
+  id varchar(24) [pk]
+  order_id varchar(24) [not null]
+  user_id varchar(24) [not null]
+  reason text [not null]
+  status varchar(30) [not null]
+  admin_note text
+  requested_at timestamp
+  reviewed_at timestamp
+  completed_at timestamp
+
+  Note: 'Customers can request returns for delivered orders. Admins accept or reject requests.'
+}
+
+// ==========================================
+// 7. INVENTORY MANAGEMENT
+// ==========================================
+
+Table inventory_transactions {
+  id varchar(24) [pk]
+  variant_id varchar(24) [not null]
+  order_id varchar(24)
+  performed_by varchar(24)
+
+  transaction_type varchar(30) [not null]
+  quantity_change int [not null]
+  previous_stock int
+  new_stock int
+
+  reference_key varchar(150) [unique]
+  note text
+  created_at timestamp
+
+  Note: 'Records stock additions, order deductions, cancellations and returns. Unique reference keys help prevent duplicate adjustments.'
+}
+
+// ==========================================
+// RELATIONSHIPS
+// ==========================================
+
+// Users and addresses
+Ref: addresses.user_id > users.id
+
+// Product catalogue
+Ref: categories.parent_category_id > categories.id
+Ref: products.category_id > categories.id
+Ref: products.brand_id > brands.id
+Ref: product_images.product_id > products.id
+Ref: product_variants.product_id > products.id
+Ref: product_features.product_id > products.id
+
+// Cart
+Ref: carts.user_id - users.id
+Ref: cart_items.cart_id > carts.id
+Ref: cart_items.product_id > products.id
+Ref: cart_items.variant_id > product_variants.id
+
+// Wishlist
+Ref: wishlists.user_id - users.id
+Ref: wishlist_items.wishlist_id > wishlists.id
+Ref: wishlist_items.product_id > products.id
+
+// Orders
+Ref: orders.user_id > users.id
+Ref: order_items.order_id > orders.id
+Ref: order_items.product_id > products.id
+Ref: order_items.variant_id > product_variants.id
+Ref: order_status_history.order_id > orders.id
+Ref: order_status_history.changed_by > users.id
+
+// Payments
+Ref: payments.order_id > orders.id
+Ref: payments.user_id > users.id
+
+// Returns
+Ref: returns.order_id > orders.id
+Ref: returns.user_id > users.id
+
+// Inventory
+Ref: inventory_transactions.variant_id > product_variants.id
+Ref: inventory_transactions.order_id > orders.id
+Ref: inventory_transactions.performed_by > users.id

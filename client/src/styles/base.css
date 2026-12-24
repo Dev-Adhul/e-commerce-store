@@ -1,0 +1,340 @@
+/* =====================================
+   VOLTNEST - BASE & SHARED STYLES
+===================================== */
+
+:root {
+  --vn-primary: #123b32;
+  --vn-primary-hover: #0e2e27;
+  --vn-accent: #c8e77b;
+  --vn-bg: #f5f6fa;
+  --vn-surface: #ffffff;
+  --vn-text: #222222;
+  --vn-muted: #667085;
+  --vn-border: #e5e7eb;
+  --vn-danger: #dc2626;
+  --vn-radius: 8px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a,
+button,
+[role="button"],
+input[type="submit"],
+input[type="button"],
+select {
+  cursor: pointer;
+}
+
+button:disabled,
+input:disabled,
+select:disabled {
+  cursor: not-allowed;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f6fa;
+  color: #222;
+}
+
+a {
+  color: #2457c5;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 7%;
+  background: #172033;
+  color: white;
+}
+
+.brand {
+  color: white;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.navbar nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.navbar nav a {
+  color: white;
+}
+
+.container {
+  width: min(1000px, 90%);
+  margin: 40px auto;
+}
+
+.hero {
+  padding: 70px 20px;
+  text-align: center;
+  background: white;
+  border-radius: 12px;
+}
+
+.hero h1 {
+  font-size: 36px;
+}
+
+.form-container {
+  width: min(450px, 90%);
+  margin: 40px auto;
+  padding: 28px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px #00000010;
+}
+
+.form-container h1,
+.form-container h2 {
+  margin-top: 0;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+label {
+  font-weight: bold;
+  margin-top: 8px;
+}
+
+input:not([type="radio"]):not([type="checkbox"]) {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+  width: auto;
+  height: auto;
+  padding: 0;
+  margin: 0;
+  accent-color: var(--vn-primary);
+}
+
+button,
+.primary-link,
+.secondary-link {
+  display: inline-block;
+  width: fit-content;
+  padding: 11px 17px;
+  border: none;
+  border-radius: 6px;
+  background: #2457c5;
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+form button {
+  width: 100%;
+  margin-top: 12px;
+}
+
+button:hover,
+.primary-link:hover {
+  background: #17439f;
+  text-decoration: none;
+}
+
+button:disabled {
+  background: #999;
+  cursor: not-allowed;
+}
+
+.secondary-link {
+  background: #e6eaf3;
+  color: #172033;
+}
+
+.text-button {
+  margin-top: 15px;
+  background: transparent;
+  color: #2457c5;
+  padding-left: 0;
+}
+
+.text-button:hover {
+  background: transparent;
+  text-decoration: underline;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.error {
+  color: #c62828;
+  font-size: 14px;
+}
+
+.success {
+  color: #16803c;
+  font-size: 14px;
+}
+
+.demo-box {
+  padding: 14px;
+  margin: 15px 0;
+  background: #eef3ff;
+  border-radius: 6px;
+}
+
+.demo-box small {
+  display: block;
+  margin-top: 5px;
+}
+
+.profile-card,
+.address-card {
+  padding: 20px;
+  margin: 15px 0;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+}
+
+.profile-image,
+.profile-placeholder {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #dce5fa;
+  color: #2457c5;
+  font-size: 36px;
+  font-weight: bold;
+}
+
+.danger-button {
+  background: #c62828;
+}
+
+.danger-button:hover {
+  background: #a51e1e;
+}
+
+section {
+  margin-bottom: 30px;
+}
+
+@media (max-width: 600px) {
+  .navbar {
+    flex-direction: column;
+  }
+
+  .navbar nav {
+    justify-content: center;
+  }
+
+  .hero h1 {
+    font-size: 28px;
+  }
+}
+
+
+
+.not-found-page {
+  text-align: center;
+  padding: 64px 24px;
+  background: var(--vn-surface);
+  border-radius: var(--vn-radius);
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+}
+
+.not-found-page h1 {
+  margin-bottom: 12px;
+  color: var(--vn-primary);
+}
+
+.not-found-page p {
+  margin-bottom: 24px;
+  color: var(--vn-muted);
+}
+
+/* Fix cart quantity buttons, disabled pagination buttons, and admin link buttons */
+.qty-box button,
+.cart-qty button,
+.qty-stepper button {
+  color: #14362d;
+  background: #f3f5f1;
+  border: 1px solid #d5ddd6;
+}
+
+.qty-box button:hover,
+.cart-qty button:hover,
+.qty-stepper button:hover {
+  background: #e5eae2;
+  color: #14362d;
+}
+
+.pagination button:disabled,
+.admin-pagination button:disabled {
+  background: #f3f4f6;
+  color: #6b7280;
+  border-color: #e5e7eb;
+  opacity: 0.75;
+}
+
+a.admin-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid #d5ddd6;
+  background: #ffffff;
+  color: #163029;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a.admin-button:hover {
+  background: #f3f5f1;
+  text-decoration: none;
+}
+
+a.admin-button-primary {
+  background: #14362d;
+  border-color: #14362d;
+  color: #ffffff;
+}
+
+a.admin-button-primary:hover {
+  background: #0e2821;
+  color: #ffffff;
+}

@@ -1,0 +1,11 @@
+import express from "express";
+import { protect, customerOnly } from "../middleware/authMiddleware.js";
+import { getMyOrders, getMyOrderDetails, cancelMyOrder, requestReturn, downloadInvoice } from "../controllers/customerOrderController.js";
+const router = express.Router();
+router.use(protect, customerOnly);
+router.get("/", getMyOrders);
+router.get("/:orderId", getMyOrderDetails);
+router.patch("/:orderId/cancel", cancelMyOrder);
+router.post("/:orderId/return", requestReturn);
+router.get("/:orderId/invoice", downloadInvoice);
+export default router;
