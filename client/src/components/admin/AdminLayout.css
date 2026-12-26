@@ -38,7 +38,7 @@
   font-weight: 800;
   letter-spacing: 0.7px;
   color: #17302e;
-  background: #c9ed72;
+  background: #DCE88D;
   padding: 5px 7px;
   border-radius: 4px;
 }
@@ -83,7 +83,7 @@
 }
 
 .admin-nav-link.active {
-  box-shadow: inset 3px 0 #c9ed72;
+  box-shadow: inset 3px 0 #DCE88D;
 }
 
 .admin-nav-icon {

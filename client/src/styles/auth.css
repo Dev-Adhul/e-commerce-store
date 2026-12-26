@@ -22,7 +22,7 @@
   overflow: hidden;
   border: 1px solid #c8cec3;
   border-radius: 16px;
-  background: #f8f9f4;
+  background: #F7F7F2;
 }
 
 .register-form-panel {
@@ -30,7 +30,7 @@
   align-items: center;
   justify-content: center;
   padding: 44px 56px;
-  background: #f8f9f4;
+  background: #F7F7F2;
   border-radius: 16px;
   position: relative;
   z-index: 1;
@@ -162,7 +162,7 @@
 }
 
 .register-signin a:hover {
-  text-decoration: underline;
+  text-decoration: none;
 }
 
 .register-art-panel {
@@ -239,7 +239,7 @@
   overflow: hidden;
   border: 1px solid #c8cec3;
   border-radius: 16px;
-  background: #f8f9f4;
+  background: #F7F7F2;
 }
 
 .login-form-panel {
@@ -247,7 +247,7 @@
   align-items: center;
   justify-content: center;
   padding: 44px 56px;
-  background: #f8f9f4;
+  background: #F7F7F2;
   border-radius: 16px;
   position: relative;
   z-index: 1;
@@ -357,7 +357,7 @@
 
 .login-forgot-button:hover {
   background: transparent;
-  text-decoration: underline;
+  text-decoration: none;
 }
 
 .login-submit {
@@ -400,7 +400,7 @@
 }
 
 .login-signup a:hover {
-  text-decoration: underline;
+  text-decoration: none;
 }
 
 .login-back-button {
@@ -416,7 +416,7 @@
 
 .login-back-button:hover {
   background: transparent;
-  text-decoration: underline;
+  text-decoration: none;
 }
 
 .login-error {
@@ -494,7 +494,7 @@
   overflow: hidden;
   border: 1px solid #c8cec3;
   border-radius: 16px;
-  background: #f8f9f4;
+  background: #F7F7F2;
 }
 
 .account-form-panel {
@@ -502,7 +502,7 @@
   align-items: center;
   justify-content: center;
   padding: 44px 56px;
-  background: #f8f9f4;
+  background: #F7F7F2;
   border-radius: 16px;
   position: relative;
   z-index: 1;
@@ -639,7 +639,7 @@
 }
 
 .account-back a:hover {
-  text-decoration: underline;
+  text-decoration: none;
 }
 
 .account-error {
@@ -731,7 +731,7 @@
 
 .otp-resend-button:hover {
   background: transparent;
-  text-decoration: underline;
+  text-decoration: none;
 }
 
 .otp-resend-button:disabled {
@@ -987,7 +987,7 @@
 
 .admin-forgot-button:hover {
   background: transparent;
-  text-decoration: underline;
+  text-decoration: none;
 }
 
 .admin-password-input {
@@ -1075,7 +1075,7 @@
 }
 
 .admin-login-footer a:hover {
-  text-decoration: underline;
+  text-decoration: none;
 }
 
 .admin-login-error,
@@ -1105,7 +1105,7 @@
 
 .admin-login-back-button:hover {
   background: transparent;
-  text-decoration: underline;
+  text-decoration: none;
 }
 
 @media (max-width: 480px) {

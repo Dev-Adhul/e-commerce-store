@@ -35,8 +35,12 @@ function UserManagement() {
       );
 
       setUsers(data.users || []);
-      setPagination(data.pagination || {
-        page: 1, limit: 10, total: 0, pages: 1
+      const p = data.pagination || {};
+      setPagination({
+        page: p.page ?? p.currentPage ?? page,
+        limit: p.limit ?? 10,
+        total: p.total ?? p.totalUsers ?? (data.users || []).length,
+        pages: p.pages ?? p.totalPages ?? 1
       });
     } catch (err) {
       setError(err.message || "Unable to load customers.");
@@ -86,7 +90,11 @@ function UserManagement() {
     },
     {
       header: "Role",
-      render: (user) => user.role
+      render: (user) => (
+        <span className="status-badge active">
+          {user.role || "customer"}
+        </span>
+      )
     },
     {
       header: "Status",

@@ -5,7 +5,7 @@
 .admin-layout {
   min-height: 100vh;
   display: flex;
-  background: #f7f8f6;
+  background: #F7F7F2;
   color: #202923;
   font-family: Inter, Arial, sans-serif;
 }
@@ -35,7 +35,7 @@
   display: flex;
   flex-direction: column;
   padding: 27px 17px 20px;
-  background: #123b32;
+  background: #183A37;
   color: #fff;
 }
 
@@ -44,6 +44,12 @@
   align-items: center;
   gap: 9px;
   padding: 0 12px 34px;
+  text-decoration: none;
+}
+
+.admin-brand:hover {
+  text-decoration: none;
+  opacity: 0.92;
 }
 
 .admin-brand-name {
@@ -56,8 +62,8 @@
 .admin-brand-badge {
   padding: 4px 7px;
   border-radius: 5px;
-  background: #c8e77b;
-  color: #173a2e;
+  background: #DCE88D;
+  color: #183A37;
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 0.7px;
@@ -114,6 +120,25 @@
 }
 
 .admin-nav-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.admin-nav-icon svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.admin-nav-icon {
   width: 20px;
   display: inline-flex;
   justify-content: center;
@@ -155,84 +180,221 @@
   background: #fff;
 }
 
-.admin-header-search {
-  width: min(470px, 52%);
+.admin-header .admin-header-search {
+  width: min(460px, 52%);
   height: 40px;
   display: flex;
+  flex-direction: row;
   align-items: center;
   gap: 10px;
   padding: 0 12px;
-  border: 1px solid #e8ece8;
-  border-radius: 7px;
-  background: #fafbf9;
+  border: 1px solid #e4e8e3;
+  border-radius: 8px;
+  background: #f8f9f7;
 }
 
-.admin-search-icon {
-  color: #849189;
-  font-size: 23px;
+.admin-header .admin-header-search:focus-within {
+  border-color: #183A37;
+  background: #ffffff;
 }
 
-.admin-header-search input {
+.admin-header .admin-header-search .admin-search-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  margin: 0;
+  padding: 0;
+  flex-shrink: 0;
+  border: 0;
+  background: transparent;
+  color: #7c8a82;
+}
+
+.admin-header .admin-header-search .admin-search-icon:hover {
+  background: transparent;
+  color: #183A37;
+}
+
+.admin-search-icon svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.admin-header .admin-header-search input {
+  flex: 1;
   width: 100%;
+  height: 100%;
   min-width: 0;
+  margin: 0;
+  padding: 0;
   border: 0;
   outline: 0;
+  box-shadow: none;
   background: transparent;
   color: #28332d;
   font: inherit;
-  font-size: 12px;
+  font-size: 13px;
+  line-height: 1;
 }
 
-.admin-header-search input::placeholder {
+.admin-header .admin-header-search input::placeholder {
   color: #98a19b;
 }
 
 .admin-search-shortcut {
   flex-shrink: 0;
-  padding: 3px 6px;
+  padding: 3px 7px;
   border: 1px solid #e4e8e3;
-  border-radius: 4px;
+  border-radius: 5px;
+  background: #ffffff;
   color: #8c9690;
   font-size: 10px;
+  font-weight: 600;
 }
 
 .admin-header-actions {
   display: flex;
   align-items: center;
-  gap: 22px;
+  gap: 14px;
+}
+
+.admin-dropdown-wrap {
+  position: relative;
 }
 
 .admin-notification-button {
   position: relative;
-  width: 36px;
-  height: 36px;
-  border: 0;
-  border-radius: 7px;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
   background: transparent;
-  color: #53635a;
-  font-size: 21px;
-  cursor: pointer;
+  color: #4b5b52;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-notification-button svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .admin-notification-button:hover {
   background: #f2f5f1;
+  color: #183A37;
 }
 
 .admin-notification-dot {
   position: absolute;
-  top: 7px;
-  right: 7px;
+  top: 8px;
+  right: 8px;
   width: 7px;
   height: 7px;
-  border: 1px solid #fff;
+  border: 1.5px solid #fff;
   border-radius: 50%;
   background: #d78a57;
 }
 
-.admin-profile {
+.admin-profile-trigger {
   display: flex;
   align-items: center;
   gap: 10px;
+  padding: 5px 10px 5px 6px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: #202923;
+  text-align: left;
+}
+
+.admin-profile-trigger:hover {
+  background: #f4f6f3;
+  border-color: #e4e8e3;
+}
+
+.admin-profile-chevron {
+  display: inline-flex;
+  align-items: center;
+  color: #6b7770;
+}
+
+.admin-profile-chevron svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.admin-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 210px;
+  padding: 6px;
+  background: #ffffff;
+  border: 1px solid #DCE0D5;
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(18, 59, 50, 0.12);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.admin-dropdown-title {
+  padding: 6px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #7c8a82;
+}
+
+.admin-dropdown-item {
+  width: 100%;
+  display: block;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #202923;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  text-decoration: none;
+}
+
+.admin-dropdown-item:hover {
+  background: #f2f5f1;
+  color: #183A37;
+  text-decoration: none;
+}
+
+.admin-dropdown-danger {
+  color: #B3261E;
+}
+
+.admin-dropdown-danger:hover {
+  background: #fef2f2;
+  color: #991b1b;
 }
 
 .admin-avatar {
@@ -1642,7 +1804,7 @@
 }
 
 .admin-text-link:hover {
-  text-decoration: underline;
+  text-decoration: none;
 }
 
 .admin-empty-note {
@@ -1849,3 +2011,458 @@
 }
 
 
+
+/* =====================================
+   VOLTNEST ADMIN GLOBAL NORMALIZATION
+   Fixes form alignment, input borders,
+   and replaces legacy button colors.
+===================================== */
+
+.admin-content form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.admin-content label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #183a37;
+}
+
+.admin-content input:not([type="radio"]):not([type="checkbox"]):not([type="file"]),
+.admin-content select,
+.admin-content textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #dce0d5;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #183a37;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.admin-content input:not([type="radio"]):not([type="checkbox"]):not([type="file"]):focus,
+.admin-content select:focus,
+.admin-content textarea:focus {
+  outline: none;
+  border-color: #183a37;
+  box-shadow: 0 0 0 3px rgba(24, 58, 55, 0.1);
+}
+
+.admin-content input[type="checkbox"],
+.admin-content input[type="radio"] {
+  width: auto;
+  height: auto;
+  accent-color: #183a37;
+}
+
+.admin-content form button {
+  width: fit-content;
+  margin-top: 0;
+}
+
+.admin-content .admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-content .admin-toolbar input,
+.admin-content .admin-toolbar select {
+  width: auto;
+  min-width: 160px;
+}
+
+.admin-content .admin-button,
+.admin-content .admin-secondary-button {
+  background: #eef1e8;
+  border: 1px solid #dce0d5;
+  color: #183a37;
+  font-weight: 600;
+}
+
+.admin-content .admin-button:hover,
+.admin-content .admin-secondary-button:hover {
+  background: #c4dad2;
+  color: #183a37;
+}
+
+.admin-content .admin-button-primary,
+.admin-content .admin-primary-button {
+  background: #183a37;
+  border: 1px solid #183a37;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.admin-content .admin-button-primary:hover,
+.admin-content .admin-primary-button:hover {
+  background: #122d2b;
+  color: #ffffff;
+}
+
+.admin-content .admin-button-danger {
+  background: #f9dedc;
+  border: 1px solid #f0c2be;
+  color: #b3261e;
+  font-weight: 600;
+}
+
+.admin-content .admin-button-danger:hover {
+  background: #b3261e;
+  border-color: #b3261e;
+  color: #ffffff;
+}
+
+.accent-blue .admin-stat-icon {
+  background: #c4dad2;
+  color: #183a37;
+}
+
+/* =====================================
+   VOLTNEST ADMIN LIVE QA ALIGNMENT FIXES
+===================================== */
+
+/* Horizontal toolbars & filter rows across Users, Orders, Products, Inventory */
+.admin-content .admin-toolbar,
+.admin-content .product-toolbar,
+.admin-content .order-toolbar,
+.admin-content .inventory-toolbar,
+.admin-content .inventory-filters {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.admin-content .admin-toolbar input,
+.admin-content .product-toolbar input,
+.admin-content .order-toolbar input,
+.admin-content .inventory-toolbar input,
+.admin-content .inventory-filters input:not([type="checkbox"]) {
+  flex: 1 1 200px;
+  width: auto;
+  min-width: 160px;
+}
+
+.admin-content .admin-toolbar select,
+.admin-content .product-toolbar select,
+.admin-content .order-toolbar select,
+.admin-content .inventory-toolbar select,
+.admin-content .inventory-filters select {
+  flex: 0 1 180px;
+  width: auto;
+  min-width: 140px;
+}
+
+.admin-content .admin-toolbar button,
+.admin-content .product-toolbar button,
+.admin-content .order-toolbar button,
+.admin-content .inventory-toolbar button {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Inline checkbox & radio labels (fixes "Low stock only" stacking) */
+.admin-content label:has(input[type="checkbox"]),
+.admin-content label:has(input[type="radio"]) {
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Category Name inline required asterisk */
+.admin-content .category-form label {
+  display: block;
+  margin-bottom: 14px;
+}
+
+.admin-content .category-form label > span {
+  display: inline;
+  margin-left: 3px;
+}
+
+.admin-content .category-form input,
+.admin-content .category-form textarea {
+  margin-top: 6px;
+}
+
+/* Category search double-border fix */
+.admin-content .category-search {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  height: 40px;
+  border: 1px solid #dce0d5;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.admin-content .category-search input {
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+  background: transparent;
+  height: 100%;
+}
+
+.admin-content .category-search input:focus {
+  border: 0;
+  box-shadow: none;
+}
+
+/* Product Add/Edit Form card & header row */
+.admin-content .product-form-card,
+.admin-content .admin-form-card {
+  background: #ffffff;
+  border: 1px solid #dce0d5;
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+.admin-content .product-form-header,
+.admin-content .admin-panel-header,
+.admin-content .admin-form-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+/* Admin table wrapping & action buttons */
+.admin-content .admin-table-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.admin-content .admin-table td {
+  overflow-wrap: anywhere;
+}
+
+/* Order Details modal grid fix */
+.admin-content .order-summary-grid,
+.admin-content .order-detail-meta,
+.admin-content .admin-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.admin-content .order-summary-grid > *,
+.admin-content .order-detail-meta > *,
+.admin-content .admin-detail-grid > * {
+  min-width: 0;
+  word-break: break-word;
+}
+
+/* Admin pagination row alignment */
+.admin-content .admin-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid #ecefe8;
+  font-size: 13px;
+  color: #527f80;
+}
+
+.admin-content .admin-pagination > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Replace remaining blue "confirmed" status badge with VoltNest palette */
+.status-badge.confirmed,
+.order-status.confirmed {
+  background: #d8ede3;
+  color: #1e5e43;
+}
+
+/* =====================================
+   EXACT .admin-filter-bar & SEARCH FIXES
+===================================== */
+
+.admin-content .admin-filter-bar {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.admin-content .admin-filter-bar input[type="search"],
+.admin-content .admin-filter-bar input[type="text"] {
+  flex: 1 1 200px;
+  width: auto;
+  min-width: 160px;
+}
+
+.admin-content .admin-filter-bar input[type="number"] {
+  flex: 0 1 120px;
+  width: auto;
+  min-width: 100px;
+}
+
+.admin-content .admin-filter-bar select {
+  flex: 0 1 160px;
+  width: auto;
+  min-width: 130px;
+}
+
+.admin-content .admin-filter-bar button {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* Prevent double border on ANY search input inside a bordered wrapper */
+.admin-content .category-search input,
+.admin-content .category-search input[type="search"],
+.admin-content .admin-search-box input,
+.admin-content .admin-search-wrapper input {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  height: 100%;
+  flex: 1;
+}
+
+.admin-content .category-search input:focus,
+.admin-content .admin-search-box input:focus,
+.admin-content .admin-search-wrapper input:focus {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Make admin product & order form buttons and headings align cleanly */
+.admin-content .admin-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.admin-content .admin-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.admin-content .admin-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid #dce0d5;
+  background: #eef1e8;
+  color: #183a37;
+  cursor: pointer;
+}
+
+.admin-content .admin-btn:hover {
+  background: #c4dad2;
+  color: #183a37;
+}
+
+.admin-content .admin-btn-primary {
+  background: #183a37;
+  border-color: #183a37;
+  color: #ffffff;
+}
+
+.admin-content .admin-btn-primary:hover {
+  background: #122d2b;
+  color: #ffffff;
+}
+
+.admin-content .admin-btn-secondary {
+  background: #eef1e8;
+  border-color: #dce0d5;
+  color: #183a37;
+}
+
+@media (max-width: 760px) {
+  .admin-content .admin-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Final polish: table padding, select height, status pill styling */
+.admin-content .admin-table th,
+.admin-content .admin-table td {
+  padding: 12px 10px;
+}
+
+.admin-content .admin-table-actions button,
+.admin-content .admin-table-actions .admin-button,
+.admin-content .admin-table-actions .admin-btn {
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.admin-content .admin-filter-bar select {
+  height: 40px;
+  min-width: 165px;
+  white-space: nowrap;
+}
+
+.admin-content .status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+  background: #eef1e8;
+  color: #183a37;
+}
+
+.admin-content .status-badge.active,
+.admin-content .status-badge.confirmed,
+.admin-content .status-badge.delivered {
+  background: #d8ede3;
+  color: #1e5e43;
+}
+
+.admin-content .status-badge.blocked,
+.admin-content .status-badge.cancelled {
+  background: #f9dedc;
+  color: #b3261e;
+}
+
+.admin-content .status-badge.pending {
+  background: #fef3c7;
+  color: #8c5a1b;
+}

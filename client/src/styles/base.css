@@ -3,15 +3,28 @@
 ===================================== */
 
 :root {
-  --vn-primary: #123b32;
-  --vn-primary-hover: #0e2e27;
-  --vn-accent: #c8e77b;
-  --vn-bg: #f5f6fa;
-  --vn-surface: #ffffff;
-  --vn-text: #222222;
-  --vn-muted: #667085;
-  --vn-border: #e5e7eb;
-  --vn-danger: #dc2626;
+  --vn-primary: #183a37;
+  --vn-primary-hover: #122d2b;
+  --vn-secondary: #527f80;
+  --vn-secondary-container: #c4dad2;
+  --vn-accent: #dce88d;
+  --vn-surface: #f7f7f2;
+  --vn-surface-container: #eef1e8;
+  --vn-surface-high: #ecefe8;
+  --vn-surface-low: #ffffff;
+  --vn-outline: #8a9b97;
+  --vn-outline-variant: #dce0d5;
+  --vn-success: #1e5e43;
+  --vn-success-container: #d8ede3;
+  --vn-warning: #8c5a1b;
+  --vn-error: #b3261e;
+  --vn-error-container: #f9dedc;
+  --vn-footer: #172321;
+  --vn-bg: #f7f7f2;
+  --vn-text: #183a37;
+  --vn-muted: #527f80;
+  --vn-border: #dce0d5;
+  --vn-danger: #b3261e;
   --vn-radius: 8px;
 }
 
@@ -36,18 +49,25 @@ select:disabled {
 
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f5f6fa;
-  color: #222;
+  font-family: "Instrument Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--vn-surface);
+  color: #16221d;
+}
+
+code,
+pre,
+.vn-mono,
+.admin-search-shortcut {
+  font-family: "Spline Sans Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 a {
-  color: #2457c5;
+  color: var(--vn-primary);
   text-decoration: none;
 }
 
 a:hover {
-  text-decoration: underline;
+  text-decoration: none;
 }
 
 .navbar {
@@ -138,49 +158,54 @@ input[type="checkbox"] {
 button,
 .primary-link,
 .secondary-link {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   width: fit-content;
-  padding: 11px 17px;
+  padding: 10px 16px;
   border: none;
-  border-radius: 6px;
-  background: #2457c5;
-  color: white;
+  border-radius: 7px;
+  background: var(--vn-primary);
+  color: #ffffff;
   cursor: pointer;
   font-size: 14px;
+  font-weight: 500;
   text-decoration: none;
 }
 
-form button {
+.form-container form button {
   width: 100%;
   margin-top: 12px;
 }
 
 button:hover,
 .primary-link:hover {
-  background: #17439f;
+  background: var(--vn-primary-hover);
   text-decoration: none;
 }
 
 button:disabled {
-  background: #999;
+  background: var(--vn-outline);
   cursor: not-allowed;
 }
 
 .secondary-link {
-  background: #e6eaf3;
-  color: #172033;
+  background: var(--vn-secondary-container);
+  color: var(--vn-primary);
 }
 
 .text-button {
   margin-top: 15px;
   background: transparent;
-  color: #2457c5;
+  color: var(--vn-primary);
   padding-left: 0;
 }
 
 .text-button:hover {
   background: transparent;
-  text-decoration: underline;
+  color: var(--vn-secondary);
+  text-decoration: none;
 }
 
 .actions {
@@ -191,19 +216,19 @@ button:disabled {
 }
 
 .error {
-  color: #c62828;
+  color: var(--vn-error);
   font-size: 14px;
 }
 
 .success {
-  color: #16803c;
+  color: var(--vn-success);
   font-size: 14px;
 }
 
 .demo-box {
   padding: 14px;
   margin: 15px 0;
-  background: #eef3ff;
+  background: var(--vn-surface-container);
   border-radius: 6px;
 }
 
@@ -217,7 +242,7 @@ button:disabled {
   padding: 20px;
   margin: 15px 0;
   background: white;
-  border: 1px solid #ddd;
+  border: 1px solid var(--vn-outline-variant);
   border-radius: 10px;
 }
 
@@ -233,18 +258,18 @@ button:disabled {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #dce5fa;
-  color: #2457c5;
+  background: var(--vn-secondary-container);
+  color: var(--vn-primary);
   font-size: 36px;
   font-weight: bold;
 }
 
 .danger-button {
-  background: #c62828;
+  background: var(--vn-error);
 }
 
 .danger-button:hover {
-  background: #a51e1e;
+  background: #8e1e18;
 }
 
 section {
@@ -289,16 +314,16 @@ section {
 .qty-box button,
 .cart-qty button,
 .qty-stepper button {
-  color: #14362d;
+  color: #183A37;
   background: #f3f5f1;
-  border: 1px solid #d5ddd6;
+  border: 1px solid #DCE0D5;
 }
 
 .qty-box button:hover,
 .cart-qty button:hover,
 .qty-stepper button:hover {
   background: #e5eae2;
-  color: #14362d;
+  color: #183A37;
 }
 
 .pagination button:disabled,
@@ -315,7 +340,7 @@ a.admin-button {
   justify-content: center;
   padding: 10px 16px;
   border-radius: 8px;
-  border: 1px solid #d5ddd6;
+  border: 1px solid #DCE0D5;
   background: #ffffff;
   color: #163029;
   font-size: 13px;
@@ -329,8 +354,8 @@ a.admin-button:hover {
 }
 
 a.admin-button-primary {
-  background: #14362d;
-  border-color: #14362d;
+  background: #183A37;
+  border-color: #183A37;
   color: #ffffff;
 }
 

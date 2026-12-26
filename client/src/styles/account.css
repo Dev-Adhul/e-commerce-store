@@ -5,14 +5,14 @@
 .vn-account-shell {
   min-height: calc(100vh - 72px);
   display: flex;
-  background: #f8f9f4;
+  background: #F7F7F2;
   color: #16221d;
 }
 
 .vn-account-sidebar {
   width: 240px;
   min-width: 240px;
-  background: #14362d;
+  background: #183A37;
   padding: 28px 0;
   color: #e7efe9;
 }
@@ -83,8 +83,8 @@
 }
 
 .vn-breadcrumb a:hover {
-  color: #14362d;
-  text-decoration: underline;
+  color: #183A37;
+  text-decoration: none;
 }
 
 .vn-page-head {
@@ -112,7 +112,7 @@
 
 .vn-card {
   background: #ffffff;
-  border: 1px solid #e3e6df;
+  border: 1px solid #DCE0D5;
   border-radius: 14px;
   padding: 24px;
 }
@@ -124,8 +124,8 @@
   gap: 8px;
   padding: 11px 20px;
   border-radius: 8px;
-  border: 1px solid #14362d;
-  background: #14362d;
+  border: 1px solid #183A37;
+  background: #183A37;
   color: #ffffff;
   font-size: 14px;
   font-weight: 600;
@@ -147,7 +147,7 @@
   border-radius: 8px;
   border: 1px solid #d7e2db;
   background: #d9e7df;
-  color: #14362d;
+  color: #183A37;
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
@@ -155,7 +155,7 @@
 
 .vn-btn-soft:hover {
   background: #c8dcd0;
-  color: #14362d;
+  color: #183A37;
   text-decoration: none;
 }
 
@@ -184,7 +184,7 @@
   background: transparent;
   border: 0;
   padding: 4px 8px;
-  color: #b91c1c;
+  color: #B3261E;
   font-size: 13px;
   font-weight: 500;
 }
@@ -214,7 +214,7 @@
   justify-content: center;
   font-size: 20px;
   font-weight: 700;
-  color: #14362d;
+  color: #183A37;
   overflow: hidden;
   flex-shrink: 0;
 }
@@ -260,8 +260,8 @@
   border-radius: 999px;
   font-size: 12px;
   font-weight: 600;
-  background: #dcfce7;
-  color: #166534;
+  background: #D8EDE3;
+  color: #1E5E43;
 }
 
 .vn-status-pill.pending,
@@ -271,7 +271,7 @@
 }
 
 .vn-status-pill.cancelled {
-  background: #fee2e2;
+  background: #F9DEDC;
   color: #991b1b;
 }
 
@@ -279,7 +279,7 @@
 .vn-status-pill.out_for_delivery,
 .vn-status-pill.confirmed {
   background: #e6f4ea;
-  color: #14362d;
+  color: #183A37;
 }
 
 /* Horizontal Item Cards (Cart, Wishlist, Orders) */
@@ -291,7 +291,7 @@
 
 .vn-item-card {
   background: #ffffff;
-  border: 1px solid #e3e6df;
+  border: 1px solid #DCE0D5;
   border-radius: 14px;
   padding: 18px 22px;
   display: flex;
@@ -340,7 +340,7 @@
 }
 
 .vn-item-meta h3 a:hover {
-  text-decoration: underline;
+  text-decoration: none;
 }
 
 .vn-item-cat {
@@ -390,7 +390,7 @@
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: #14362d;
+  color: #183A37;
   font-size: 16px;
   font-weight: 700;
   display: inline-flex;
@@ -412,7 +412,7 @@
   min-height: calc(100vh - 72px);
   display: flex;
   flex-direction: column;
-  background: #f8f9f4;
+  background: #F7F7F2;
 }
 
 .vn-store-container {
@@ -431,7 +431,7 @@
 
 .vn-summary-card {
   background: #ffffff;
-  border: 1px solid #e3e6df;
+  border: 1px solid #DCE0D5;
   border-radius: 14px;
   padding: 24px;
 }
@@ -489,7 +489,7 @@
 
 .vn-address-card {
   background: #ffffff;
-  border: 1px solid #e3e6df;
+  border: 1px solid #DCE0D5;
   border-radius: 14px;
   padding: 20px;
   display: flex;
@@ -511,7 +511,7 @@
 .vn-tabs {
   display: flex;
   gap: 24px;
-  border-bottom: 1px solid #e3e6df;
+  border-bottom: 1px solid #DCE0D5;
   margin-bottom: 20px;
 }
 
@@ -528,12 +528,12 @@
 
 .vn-tab:hover {
   background: transparent;
-  color: #14362d;
+  color: #183A37;
 }
 
 .vn-tab.is-active {
-  color: #14362d;
-  border-bottom-color: #14362d;
+  color: #183A37;
+  border-bottom-color: #183A37;
 }
 
 .vn-tracking-steps {
@@ -545,13 +545,13 @@
 
 .vn-track-step {
   padding-top: 10px;
-  border-top: 3px solid #d5ddd6;
+  border-top: 3px solid #DCE0D5;
   font-size: 13px;
   color: #6b7670;
 }
 
 .vn-track-step.is-done {
-  border-top-color: #14362d;
+  border-top-color: #183A37;
   color: #14201b;
   font-weight: 600;
 }
@@ -595,14 +595,14 @@
 }
 
 .vn-pay-pill.is-selected {
-  background: #14362d;
-  border-color: #14362d;
+  background: #183A37;
+  border-color: #183A37;
   color: #ffffff;
 }
 
 /* Footer */
 .vn-footer {
-  background: #12211c;
+  background: #172321;
   color: #d6e3dc;
   padding: 28px 0;
   margin-top: auto;
@@ -642,7 +642,7 @@
 
 .vn-footer-links a:hover {
   color: #ffffff;
-  text-decoration: underline;
+  text-decoration: none;
 }
 
 @media (max-width: 900px) {
@@ -694,4 +694,99 @@
 
 .vn-tracking-card {
   margin-bottom: 20px;
+}
+
+/* =====================================
+   CUSTOMER SEARCHBAR & FORM POLISH
+   Eliminates double borders and aligns
+   customer navbar & filter forms cleanly.
+===================================== */
+
+.vn-navbar .vn-search {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+}
+
+.vn-navbar .vn-search .vn-search-icon {
+  position: static;
+  transform: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #527f80;
+  flex-shrink: 0;
+}
+
+.vn-navbar .vn-search .vn-search-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.vn-navbar .vn-search input,
+.vn-navbar .vn-search input[type="search"],
+.vn-navbar .vn-search input[type="text"] {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  color: #183a37;
+  line-height: 1;
+}
+
+/* Remove double border on Customer /products in-page search box */
+.catalog-search input,
+.store-search input,
+.products-search input,
+.search-bar input {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+.vn-navbar .vn-search input:focus {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.vn-account-main form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vn-account-main input:not([type="radio"]):not([type="checkbox"]),
+.vn-account-main select,
+.vn-account-main textarea {
+  border: 1px solid #dce0d5;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #ffffff;
+  color: #183a37;
+}
+
+.vn-account-main input:not([type="radio"]):not([type="checkbox"]):focus,
+.vn-account-main select:focus,
+.vn-account-main textarea:focus {
+  outline: none;
+  border-color: #183a37;
+  box-shadow: 0 0 0 3px rgba(24, 58, 55, 0.1);
 }
