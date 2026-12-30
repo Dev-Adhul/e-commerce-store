@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { apiRequest, setAuth } from '../../services/api'
+import logo from '../../assets/VoltnestLogo.png'
 
 function AdminLogin() {
   const navigate = useNavigate()
@@ -79,7 +80,7 @@ function AdminLogin() {
       <div className="admin-login-wrapper">
         <div className="admin-login-brand">
           <Link to="/" className="admin-login-logo">
-            voltnest
+            <img src={logo} alt="VoltNest" className="vn-auth-logo-img" />
           </Link>
           <span className="admin-brand-badge">Admin</span>
         </div>

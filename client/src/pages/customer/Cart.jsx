@@ -7,7 +7,31 @@ export default function Cart() {
   const [cart, setCart] = useState(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
+  const [coupon, setCoupon] = useState("");
+  const [discount, setDiscount] = useState(0);
+  const [couponNote, setCouponNote] = useState("");
+  const [couponError, setCouponError] = useState(false);
   const navigate = useNavigate();
+
+  const applyCoupon = (event) => {
+    event.preventDefault();
+    const code = coupon.trim().toUpperCase();
+    if (!code) {
+      setCouponError(true);
+      setCouponNote("Enter a coupon code.");
+      return;
+    }
+    const subtotal = Number(cart?.subtotal || 0);
+    if (code === "VOLTNEST10" || code === "SAVE10") {
+      setDiscount(Math.round(subtotal * 0.1));
+      setCouponError(false);
+      setCouponNote(`Coupon ${code} applied (10% off preview).`);
+    } else {
+      setDiscount(0);
+      setCouponError(true);
+      setCouponNote("Invalid coupon code. Try VOLTNEST10.");
+    }
+  };
 
   const loadCart = async () => {
     try {
@@ -166,9 +190,36 @@ export default function Cart() {
                 <span>Calculated at checkout</span>
               </div>
 
+              <form className="vn-coupon-box" onSubmit={applyCoupon}>
+                <input
+                  type="text"
+                  value={coupon}
+                  onChange={(e) => setCoupon(e.target.value)}
+                  placeholder="Have a coupon code?"
+                  aria-label="Coupon code"
+                />
+                <button type="submit">Apply</button>
+              </form>
+              {couponNote && (
+                <p
+                  className={`vn-coupon-note${couponError ? " is-error" : ""}`}
+                >
+                  {couponNote}
+                </p>
+              )}
+
+              {discount > 0 && (
+                <div className="vn-summary-row">
+                  <span>Discount</span>
+                  <strong>−₹{discount.toLocaleString("en-IN")}</strong>
+                </div>
+              )}
+
               <div className="vn-summary-total">
                 <span>Total</span>
-                <span>₹{Number(cart.subtotal).toLocaleString("en-IN")}</span>
+                <span>
+                  ₹{Math.max(Number(cart.subtotal) - discount, 0).toLocaleString("en-IN")}
+                </span>
               </div>
 
               <div className="vn-summary-actions">

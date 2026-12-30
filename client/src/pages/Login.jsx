@@ -2,6 +2,9 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { apiRequest, setAuth } from '../services/api'
+import PasswordInput from '../components/PasswordInput'
+import AuthBrandPanel from '../components/AuthBrandPanel'
+import logo from '../assets/VoltnestLogo.png'
 
 function CircuitArtwork() {
   return (
@@ -130,7 +133,7 @@ function Login() {
         <section className="login-form-panel">
           <div className="login-content">
             <Link to="/" className="login-logo">
-              voltnest
+              <img src={logo} alt="VoltNest" className="vn-auth-logo-img" />
             </Link>
 
             <div className="login-heading">
@@ -200,10 +203,9 @@ function Login() {
 
                 <div className="login-field">
                   <label htmlFor="login-password">Password</label>
-                  <input
+                  <PasswordInput
                     id="login-password"
                     name="password"
-                    type="password"
                     placeholder="Enter your password"
                     autoComplete="current-password"
                     required
@@ -248,9 +250,7 @@ function Login() {
           </div>
         </section>
 
-        <aside className="login-art-panel">
-          <CircuitArtwork />
-        </aside>
+        <AuthBrandPanel />
       </div>
     </main>
   )

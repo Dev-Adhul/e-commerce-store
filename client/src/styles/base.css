@@ -3,12 +3,12 @@
 ===================================== */
 
 :root {
-  --vn-primary: #183a37;
-  --vn-primary-hover: #122d2b;
+  --vn-primary: #14332b;
+  --vn-primary-hover: #0f2620;
   --vn-secondary: #527f80;
-  --vn-secondary-container: #c4dad2;
-  --vn-accent: #dce88d;
-  --vn-surface: #f7f7f2;
+  --vn-secondary-container: #c8dbd4;
+  --vn-accent: #d2e46e;
+  --vn-surface: #f6f7f2;
   --vn-surface-container: #eef1e8;
   --vn-surface-high: #ecefe8;
   --vn-surface-low: #ffffff;
@@ -20,8 +20,8 @@
   --vn-error: #b3261e;
   --vn-error-container: #f9dedc;
   --vn-footer: #172321;
-  --vn-bg: #f7f7f2;
-  --vn-text: #183a37;
+  --vn-bg: #f6f7f2;
+  --vn-text: #14332b;
   --vn-muted: #527f80;
   --vn-border: #dce0d5;
   --vn-danger: #b3261e;

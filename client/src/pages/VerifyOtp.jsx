@@ -2,6 +2,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { apiRequest, setAuth } from '../services/api'
+import AuthBrandPanel from '../components/AuthBrandPanel'
+import logo from '../assets/VoltnestLogo.png'
 
 function CircuitArtwork() {
   return (
@@ -268,7 +270,7 @@ function VerifyOtp() {
         <section className="account-form-panel">
           <div className="account-content">
             <Link to="/" className="account-logo">
-              voltnest
+              <img src={logo} alt="VoltNest" className="vn-auth-logo-img" />
             </Link>
 
             <div className="account-heading">
@@ -351,9 +353,7 @@ function VerifyOtp() {
           </div>
         </section>
 
-        <aside className="account-art-panel">
-          <CircuitArtwork />
-        </aside>
+        <AuthBrandPanel />
       </div>
     </main>
   )

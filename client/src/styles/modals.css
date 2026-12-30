@@ -1,0 +1,447 @@
+/* =====================================
+   VOLTNEST - PASSWORD TOGGLE & MODALS
+===================================== */
+
+.vn-password-wrap {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.vn-password-field {
+  width: 100%;
+  padding-right: 42px !important;
+}
+
+.vn-password-eye {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 6px;
+  background: transparent !important;
+  color: #527f80 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vn-password-eye:hover {
+  background: #eef1e8 !important;
+  color: #14332b !important;
+}
+
+.vn-password-eye svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Modal Backdrop & Card */
+.vn-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(20, 51, 43, 0.45);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.vn-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  background: #ffffff;
+  border: 1px solid #dce0d5;
+  border-radius: 16px;
+  padding: 28px 26px;
+  box-shadow: 0 20px 45px rgba(20, 51, 43, 0.18);
+  text-align: center;
+}
+
+/* Centered Welcome Guest popup */
+.vn-guest-backdrop {
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(20, 51, 43, 0.45);
+}
+
+.vn-guest-card {
+  max-width: 400px;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .vn-guest-card {
+    max-width: 100%;
+  }
+}
+
+.vn-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 30px;
+  height: 30px;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0;
+  border-radius: 50%;
+  background: transparent !important;
+  color: #527f80 !important;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.vn-modal-close:hover {
+  background: #eef1e8 !important;
+  color: #14332b !important;
+}
+
+.vn-guest-title {
+  margin: 4px 0 6px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #14332b;
+}
+
+.vn-guest-subtitle {
+  margin: 0;
+  font-size: 14px;
+  color: #527f80;
+}
+
+.vn-modal-divider {
+  border: 0;
+  border-top: 1px solid #dce0d5;
+  margin: 20px 0;
+}
+
+.vn-guest-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vn-pill-primary,
+.vn-pill-outline,
+.vn-pill-danger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 11px 20px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.vn-pill-primary {
+  background: #14332b;
+  border: 1px solid #14332b;
+  color: #ffffff;
+}
+
+.vn-pill-primary:hover {
+  background: #0f2620;
+  color: #ffffff;
+}
+
+.vn-pill-outline {
+  background: #ffffff;
+  border: 1px solid #14332b;
+  color: #14332b;
+}
+
+.vn-pill-outline:hover {
+  background: #eef1e8;
+  color: #14332b;
+}
+
+.vn-pill-danger {
+  background: #b3261e;
+  border: 1px solid #b3261e;
+  color: #ffffff;
+}
+
+.vn-pill-danger:hover {
+  background: #8e1e18;
+  color: #ffffff;
+}
+
+.vn-modal-meta {
+  background: #f6f7f2;
+  border: 1px solid #dce0d5;
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 14px 0 18px;
+  text-align: left;
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.vn-modal-meta-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.vn-modal-meta-row span {
+  color: #527f80;
+}
+
+.vn-modal-meta-row strong {
+  color: #14332b;
+}
+
+.vn-modal-row-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* Coupon box in Cart */
+.vn-coupon-box {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  margin: 14px 0 6px;
+}
+
+.vn-coupon-box input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid #dce0d5;
+  border-radius: 7px;
+  font-size: 13px;
+  background: #f6f7f2;
+  color: #14332b;
+}
+
+.vn-coupon-box button {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 8px 14px;
+  border-radius: 7px;
+  background: #c8dbd4;
+  border: 1px solid #c8dbd4;
+  color: #14332b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.vn-coupon-box button:hover {
+  background: #14332b;
+  border-color: #14332b;
+  color: #ffffff;
+}
+
+.vn-coupon-note {
+  font-size: 12px;
+  color: #1e5e43;
+  margin: 4px 0 8px;
+}
+
+.vn-coupon-note.is-error {
+  color: #b3261e;
+}
+
+/* Cancel Success Badge */
+.vn-cancel-icon {
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  background: #f9dedc;
+  color: #b3261e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+/* Right-side Filter Sidebar for Orders & Wishlist */
+.vn-split-with-filter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 230px;
+  gap: 20px;
+  align-items: start;
+}
+
+.vn-side-filter {
+  background: #ffffff;
+  border: 1px solid #dce0d5;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.vn-side-filter input[type="search"],
+.vn-side-filter input[type="number"] {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #dce0d5;
+  border-radius: 6px;
+  font-size: 13px;
+  background: #f6f7f2;
+  color: #14332b;
+}
+
+/* Responsive Footer Fix */
+.vn-footer-inner {
+  width: min(1220px, 92%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.5fr repeat(3, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.vn-footer-bottom {
+  width: min(1220px, 92%);
+  margin: 24px auto 0;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: #9cb0a6;
+}
+
+.vn-footer-bottom-links {
+  display: flex;
+  gap: 18px;
+}
+
+.vn-footer-bottom-links a {
+  color: #9cb0a6;
+  text-decoration: none;
+}
+
+.vn-footer-bottom-links a:hover {
+  color: #ffffff;
+}
+
+@media (max-width: 1024px) {
+  .vn-footer-inner {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .vn-split-with-filter {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .vn-footer-inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Floating Toast Notification */
+.vn-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #14332b;
+  color: #ffffff;
+  border: 1px solid rgba(200, 219, 212, 0.25);
+  box-shadow: 0 12px 28px rgba(20, 51, 43, 0.22);
+  font-size: 13px;
+  font-weight: 500;
+  max-width: min(360px, calc(100vw - 32px));
+}
+
+.vn-toast-error {
+  background: #ffffff;
+  color: #b3261e;
+  border-color: #b3261e;
+}
+
+.vn-toast-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #d2e46e;
+  color: #14332b;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.vn-toast-error .vn-toast-icon {
+  background: #f9dedc;
+  color: #b3261e;
+}
+
+.vn-toast-msg {
+  flex: 1;
+}
+
+.vn-toast-close {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 2px !important;
+  margin: 0 !important;
+  color: inherit !important;
+  opacity: 0.75;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.vn-toast-close:hover {
+  opacity: 1;
+}
+
+/* Auth Brand Right Panel (clean text-free Figma processor graphic) */
+.vn-auth-panel {
+  position: relative;
+  background: #14332b;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0;
+  overflow: hidden;
+  min-height: 100%;
+}
+
+.vn-auth-processor-svg {
+  width: 100%;
+  height: 100%;
+  max-height: 540px;
+  display: block;
+}

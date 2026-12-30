@@ -2,6 +2,9 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { apiRequest } from '../services/api'
+import PasswordInput from '../components/PasswordInput'
+import AuthBrandPanel from '../components/AuthBrandPanel'
+import logo from '../assets/VoltnestLogo.png'
 
 function CircuitArtwork() {
   return (
@@ -100,7 +103,7 @@ function Register() {
         String(Date.now() + 5 * 60 * 1000)
       )
 
-      navigate('/otp')
+      navigate('/verify-otp')
     } catch (err) {
       setError(err.message)
     } finally {
@@ -114,7 +117,7 @@ function Register() {
         <section className="register-form-panel">
           <div className="register-content">
             <Link to="/" className="register-logo">
-              voltnest
+              <img src={logo} alt="VoltNest" className="vn-auth-logo-img" />
             </Link>
 
             <h1>Create an account</h1>
@@ -151,10 +154,9 @@ function Register() {
 
               <div className="register-field">
                 <label htmlFor="register-password">Password</label>
-                <input
+                <PasswordInput
                   id="register-password"
                   name="password"
-                  type="password"
                   placeholder="Create a password"
                   minLength="8"
                   autoComplete="new-password"
@@ -166,10 +168,9 @@ function Register() {
                 <label htmlFor="register-confirm-password">
                   Confirm password
                 </label>
-                <input
+                <PasswordInput
                   id="register-confirm-password"
                   name="confirmPassword"
-                  type="password"
                   placeholder="Re-enter your password"
                   minLength="8"
                   autoComplete="new-password"
@@ -198,9 +199,7 @@ function Register() {
           </div>
         </section>
 
-        <aside className="register-art-panel">
-          <CircuitArtwork />
-        </aside>
+        <AuthBrandPanel />
       </div>
     </main>
   )

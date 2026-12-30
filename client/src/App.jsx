@@ -1,6 +1,6 @@
 
 import { useEffect } from "react";
-import { Routes, Route, useLocation } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 
 import StoreLayout from "./components/StoreLayout";
 import AccountLayout from "./components/customer/AccountLayout";
@@ -77,6 +77,8 @@ export default function App() {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
         <Route path="/verify-otp" element={<VerifyOtp />} />
+        <Route path="/otp" element={<VerifyOtp />} />
+        <Route path="/verify-email" element={<VerifyOtp />} />
         <Route path="/reset-password/:token" element={<ResetPassword />} />
 
         {/* Admin login: no customer navbar */}
@@ -85,6 +87,7 @@ export default function App() {
         {/* Admin pages: use AdminLayout only */}
         <Route element={<ProtectedRoute allowedRoles={["admin"]} />}>
           <Route path="/admin" element={<AdminLayout />}>
+            <Route index element={<Navigate to="dashboard" replace />} />
             <Route path="dashboard" element={<AdminDashboard />} />
             <Route path="users" element={<UserManagement />} />
             <Route path="products" element={<ProductManagement />} />

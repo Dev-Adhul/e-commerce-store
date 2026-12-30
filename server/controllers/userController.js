@@ -347,7 +347,7 @@ export const getProfile = async (req, res) => {
 
 export const updateProfile = async (req, res) => {
   try {
-    const { name, profileImage } = req.body;
+    const { name, profileImage, phone, gender, dob } = req.body;
 
     if (name !== undefined) {
       if (typeof name !== "string" || name.trim().length < 2 || name.trim().length > 60) {
@@ -357,6 +357,19 @@ export const updateProfile = async (req, res) => {
       }
 
       req.user.name = name.trim();
+    }
+
+    if (phone !== undefined) {
+      req.user.phone = typeof phone === "string" ? phone.trim() : "";
+    }
+
+    if (gender !== undefined) {
+      const allowed = ["", "Male", "Female", "Other", "Prefer not to say"];
+      req.user.gender = allowed.includes(gender) ? gender : "";
+    }
+
+    if (dob !== undefined) {
+      req.user.dob = typeof dob === "string" ? dob.trim() : "";
     }
 
     if (profileImage !== undefined) {
@@ -377,7 +390,10 @@ export const updateProfile = async (req, res) => {
         id: req.user._id,
         name: req.user.name,
         email: req.user.email,
-        profileImage: req.user.profileImage
+        profileImage: req.user.profileImage,
+        phone: req.user.phone || "",
+        gender: req.user.gender || "",
+        dob: req.user.dob || ""
       }
     });
   } catch (error) {

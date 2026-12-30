@@ -7,6 +7,7 @@ import heroPic4 from "../assets/HeroPic4.jpg";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { apiRequest } from "../services/api";
+import Footer from "../components/Footer";
 
 const formatPrice = (price) =>
   `₹${Number(price || 0).toLocaleString("en-IN")}`;
@@ -246,39 +247,7 @@ export default function Home() {
         />
       </section>
 
-      <footer className="vn-footer">
-        <div className="vn-footer-main">
-          <div>
-            <strong className="vn-footer-logo">voltnest</strong>
-            <p>Tools for curious minds.<br />Possibilities for every creation.</p>
-          </div>
-
-          <div>
-            <strong>SHOP</strong>
-            <Link to="/products">All products</Link>
-            <Link to="/wishlist">Wishlist</Link>
-            <Link to="/cart">Shopping cart</Link>
-          </div>
-
-          <div>
-            <strong>ACCOUNT</strong>
-            <Link to="/profile">My profile</Link>
-            <Link to="/orders">My orders</Link>
-            <Link to="/login">Sign in</Link>
-          </div>
-
-          <div>
-            <strong>SUPPORT</strong>
-            <Link to="/orders">Order tracking</Link>
-            <Link to="/addresses">Delivery addresses</Link>
-          </div>
-        </div>
-
-        <div className="vn-footer-bottom">
-          <span>© 2026 VoltNest. All rights reserved.</span>
-          <span>Privacy policy&nbsp;&nbsp;&nbsp; Terms & conditions</span>
-        </div>
-      </footer>
+      <Footer />
     </main>
   );
 }

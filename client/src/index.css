@@ -4,3 +4,6 @@
 @import "./styles/admin.css";
 @import "./styles/storefront.css";
 @import "./styles/account.css";
+@import "./styles/catalogue.css";
+@import "./styles/modals.css";
+@import "./styles/product-detail.css";

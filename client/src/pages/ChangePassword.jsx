@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { apiRequest } from "../services/api";
+import PasswordInput from "../components/PasswordInput";
 
 export default function ChangePassword() {
   const navigate = useNavigate();
@@ -62,18 +63,16 @@ export default function ChangePassword() {
         {message && <p className="store-success">{message}</p>}
 
         <label htmlFor="currentPassword">Current password</label>
-        <input
+        <PasswordInput
           id="currentPassword"
-          type="password"
           required
           value={currentPassword}
           onChange={(e) => setCurrentPassword(e.target.value)}
         />
 
         <label htmlFor="newPassword">New password</label>
-        <input
+        <PasswordInput
           id="newPassword"
-          type="password"
           required
           value={newPassword}
           onChange={(e) => setNewPassword(e.target.value)}
@@ -92,9 +91,8 @@ export default function ChangePassword() {
         </div>
 
         <label htmlFor="confirmPassword">Confirm new password</label>
-        <input
+        <PasswordInput
           id="confirmPassword"
-          type="password"
           required
           value={confirmPassword}
           onChange={(e) => setConfirmPassword(e.target.value)}

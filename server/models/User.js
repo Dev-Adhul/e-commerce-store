@@ -75,6 +75,23 @@ const userSchema = new mongoose.Schema(
       default: ""
     },
 
+    phone: {
+      type: String,
+      trim: true,
+      default: ""
+    },
+
+    gender: {
+      type: String,
+      enum: ["", "Male", "Female", "Other", "Prefer not to say"],
+      default: ""
+    },
+
+    dob: {
+      type: String,
+      default: ""
+    },
+
     isVerified: {
       type: Boolean,
       default: false

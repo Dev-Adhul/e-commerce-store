@@ -2,6 +2,9 @@
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { apiRequest } from '../services/api'
+import PasswordInput from '../components/PasswordInput'
+import AuthBrandPanel from '../components/AuthBrandPanel'
+import logo from '../assets/VoltnestLogo.png'
 
 function CircuitArtwork() {
   return (
@@ -146,7 +149,7 @@ function ResetPassword() {
         <section className="account-form-panel">
           <div className="account-content">
             <Link to="/" className="account-logo">
-              voltnest
+              <img src={logo} alt="VoltNest" className="vn-auth-logo-img" />
             </Link>
 
             <div className="account-heading">
@@ -160,10 +163,9 @@ function ResetPassword() {
             <form className="account-form" onSubmit={handleSubmit}>
               <div className="account-field">
                 <label htmlFor="new-password">New password</label>
-                <input
+                <PasswordInput
                   id="new-password"
                   name="password"
-                  type="password"
                   placeholder="Enter your new password"
                   minLength="8"
                   autoComplete="new-password"
@@ -175,10 +177,9 @@ function ResetPassword() {
                 <label htmlFor="confirm-new-password">
                   Confirm new password
                 </label>
-                <input
+                <PasswordInput
                   id="confirm-new-password"
                   name="confirmPassword"
-                  type="password"
                   placeholder="Re-enter your new password"
                   minLength="8"
                   autoComplete="new-password"
@@ -207,9 +208,7 @@ function ResetPassword() {
           </div>
         </section>
 
-        <aside className="account-art-panel">
-          <CircuitArtwork />
-        </aside>
+        <AuthBrandPanel />
       </div>
     </main>
   )
